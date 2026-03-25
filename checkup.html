@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-up revenus Jane.ch</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f2f2;padding:20px;margin:0}
+    .wrapper{max-width:620px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,.08);padding:28px 40px 30px}
+    .checkup-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+    .checkup-icon{background:#1a1a1a;color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+    .checkup-title{font-size:18px;font-weight:800;color:#1a1a1a}
+    .checkup-subtitle{font-size:13px;color:#666;margin-bottom:16px;line-height:1.6}
+    .intro-text{font-size:13.5px;color:#444;line-height:1.7;margin-bottom:18px}
+    .progress-container{margin-bottom:20px}
+    .progress-info{display:flex;justify-content:space-between;font-size:11px;color:#aaa;font-weight:600;margin-bottom:6px}
+    .progress-bar-bg{background:#ebebeb;border-radius:50px;height:4px}
+    .progress-bar-fill{background:#4db8a0;height:4px;border-radius:50px;transition:width .3s ease}
+    .q{display:none}
+    .q.active{display:block;animation:fadeIn .3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .q-num{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#aaa;font-weight:700;margin-bottom:4px}
+    .q-title{font-size:15px;font-weight:700;margin-bottom:12px;line-height:1.4}
+    .option{padding:11px 14px;margin-bottom:7px;background:#f7f7f5;border-radius:8px;border:2px solid transparent;cursor:pointer;font-size:13.5px;color:#444;transition:all .15s}
+    .option:hover{border-color:#4db8a0;background:#f0fbf8}
+    .option.selected{border-color:#4db8a0;background:#f0fbf8;color:#1a1a1a;font-weight:600}
+    #result{margin-top:24px;display:none}
+    .res-wrap{border-radius:12px;border:1px solid #e0e0e0;overflow:hidden}
+    .res-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4db8a0;padding:20px 20px 0;display:block}
+    .res-title{font-size:17px;font-weight:800;color:#1a1a1a;margin-bottom:16px;padding:8px 20px 0}
+    .res-section{background:#f7f7f5;border-top:1px solid #e0e0e0;padding:16px 20px}
+    .res-section-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#888;margin-bottom:12px}
+    .res-table{width:100%;border-collapse:collapse;font-size:13px}
+    .res-table th{background:#ebebeb;padding:10px 12px;text-align:left;font-weight:700;font-size:12px;color:#555;border-bottom:2px solid #e0e0e0}
+    .res-table td{padding:10px 12px;border-bottom:1px solid #ebebeb;vertical-align:top;color:#444;background:#fff}
+    .res-table tr:last-child td{border-bottom:none}
+    .good{color:#2a9d7a;font-weight:600}
+    .bad{color:#d43a3a;font-weight:600}
+    .res-note{font-style:italic;font-size:12.5px;color:#777;margin-top:12px;line-height:1.6}
+    .res-point{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e8e8e8}
+    .res-point:last-child{border-bottom:none;padding-bottom:0}
+    .res-point-num{background:#1a1a1a;color:#fff;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px}
+    .res-point-body{flex:1}
+    .res-point-titre{font-size:13.5px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+    .res-point-texte{font-size:13px;line-height:1.7;color:#555}
+    .restart{margin-top:12px;font-size:12px;color:#777;text-align:center}
+    .restart a{color:#4db8a0;text-decoration:none}
+    .restart a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="checkup-header">
+    <div class="checkup-icon">🧮</div>
+    <div class="checkup-title">Check-up indemnité journalière</div>
+  </div>
+  <div class="checkup-subtitle">Mon revenu est-il protégé en cas d’arrêt maladie prolongé ?</div>
+  <p class="intro-text">
+    Répondez à 8 questions rapides pour estimer pendant combien de temps votre salaire
+    continuerait à tomber et quels seraient les trous possibles entre l’arrêt du salaire,
+    une éventuelle indemnité journalière et la rente AI.
+  </p>
+
+  <div class="progress-container">
+    <div class="progress-info">
+      <span>Progression</span><span id="progress-count">1 / 8</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-bar" style="width:12.5%"></div>
+    </div>
+  </div>
+
+  <!-- Questions (identiques à ta version) -->
+  <div id="q1" class="q active"><div class="q-num">Question 1 / 8</div><div class="q-title">Quelle est votre situation professionnelle ?</div><div class="option" onclick="go(this,1,'salarie')">Salarié(e)</div><div class="option" onclick="go(this,1,'independant')">Indépendant(e)</div></div>
+  <div id="q2" class="q"><div class="q-num">Question 2 / 8</div><div class="q-title">Ancienneté chez votre employeur actuel ?</div><div class="option" onclick="go(this,2,'moins_1an')">Moins d'1 an</div><div class="option" onclick="go(this,2,'1_3ans')">1 à 3 ans</div><div class="option" onclick="go(this,2,'3_10ans')">3 à 10 ans</div><div class="option" onclick="go(this,2,'plus_10ans')">Plus de 10 ans</div></div>
+  <div id="q3" class="q"><div class="q-num">Question 3 / 8</div><div class="q-title">Votre employeur a-t-il une assurance perte de gain collective ?</div><div class="option" onclick="go(this,3,'oui_720')">Oui, jusqu'à 720 jours</div><div class="option" onclick="go(this,3,'pense_oui')">Je pense que oui mais pas certain(e)</div><div class="option" onclick="go(this,3,'non')">Non</div><div class="option" onclick="go(this,3,'sait_pas')">Je ne sais pas</div></div>
+  <div id="q4" class="q"><div class="q-num">Question 4 / 8</div><div class="q-title">Salaire mensuel net approximatif</div><div class="option" onclick="go(this,4,'moins_3500')">Moins de 3 500 CHF</div><div class="option" onclick="go(this,4,'3500_5500')">3 500 – 5 500 CHF</div><div class="option" onclick="go(this,4,'5500_8000')">5 500 – 8 000 CHF</div><div class="option" onclick="go(this,4,'plus_8000')">Plus de 8 000 CHF</div></div>
+  <div id="q5" class="q"><div class="q-num">Question 5 / 8</div><div class="q-title">Charges fixes mensuelles (loyer, crédits...)</div><div class="option" onclick="go(this,5,'moins_1500')">Moins de 1 500 CHF</div><div class="option" onclick="go(this,5,'1500_2500')">1 500 – 2 500 CHF</div><div class="option" onclick="go(this,5,'2500_4000')">2 500 – 4 000 CHF</div><div class="option" onclick="go(this,5,'plus_4000')">Plus de 4 000 CHF</div></div>
+  <div id="q6" class="q"><div class="q-num">Question 6 / 8</div><div class="q-title">Avez-vous des personnes à charge ?</div><div class="option" onclick="go(this,6,'seul')">Non, je suis seul(e)</div><div class="option" onclick="go(this,6,'partenaire')">Oui, partenaire</div><div class="option" onclick="go(this,6,'enfants')">Oui, enfants</div><div class="option" onclick="go(this,6,'les_deux')">Oui, partenaire + enfants</div></div>
+  <div id="q7" class="q"><div class="q-num">Question 7 / 8</div><div class="q-title">Réserve d'épargne disponible</div><div class="option" onclick="go(this,7,'moins_3mois')">Moins de 3 mois de charges</div><div class="option" onclick="go(this,7,'3_6mois')">3 à 6 mois</div><div class="option" onclick="go(this,7,'plus_6mois')">Plus de 6 mois</div><div class="option" onclick="go(this,7,'pas_toucher')">Je préfère ne pas y toucher</div></div>
+  <div id="q8" class="q"><div class="q-num">Question 8 / 8</div><div class="q-title">Canton de domicile</div><div class="option" onclick="go(this,8,'geneve')">Genève</div><div class="option" onclick="go(this,8,'vaud')">Vaud</div><div class="option" onclick="go(this,8,'fribourg')">Fribourg</div><div class="option" onclick="go(this,8,'valais')">Valais</div><div class="option" onclick="go(this,8,'autre')">Autre canton romand</div></div>
+
+  <div id="result"></div>
+  <div class="restart" id="restart" style="display:none;">
+    <a href="#" onclick="restart();return false;">Recommencer le check-up</a>
+  </div>
+</div>
+
+<script>
+window._answers={};
+window.go=function(el,q,val){
+  document.getElementById("q"+q).querySelectorAll(".option").forEach(function(o){o.classList.remove("selected");});
+  el.classList.add("selected");
+  window._answers[q]=val;
+  setTimeout(function(){
+    if(q<8){
+      document.getElementById("q"+q).classList.remove("active");
+      document.getElementById("q"+(q+1)).classList.add("active");
+      document.getElementById("progress-count").textContent=(q+1)+" / 8";
+      document.getElementById("progress-bar").style.width=((q+1)/8*100)+"%";
+    } else { window.showRes(); }
+  },300);
+};
+window.showRes=function(){
+  var a=window._answers;
+  document.getElementById("q8").classList.remove("active");
+  document.querySelector(".progress-container").style.display="none";
+  document.getElementById("restart").style.display="block";
+  var res=document.getElementById("result");
+  var salaire=3500;
+  if(a[4]==="3500_5500")salaire=4500;
+  else if(a[4]==="5500_8000")salaire=6000;
+  else if(a[4]==="plus_8000")salaire=9000;
+  var charges=1200;
+  if(a[5]==="1500_2500")charges=2000;
+  else if(a[5]==="2500_4000")charges=2800;
+  else if(a[5]==="plus_4000")charges=4500;
+  var pg80=Math.round(salaire*0.8/100)*100;
+  var aiRente=2520;
+  var chutePct=Math.round((1-aiRente/salaire)*100);
+  var titre;
+  if(a[1]==="independant")titre="Indépendant — aucun filet automatique";
+  else if(a[3]==="non"||a[3]==="sait_pas")titre="Couverture lacunaire ou inconnue";
+  else if(a[3]==="pense_oui")titre="Couverture incertaine — à clarifier";
+  else titre="Couverture de base en place";
+
+  var h="<div class='res-wrap'><span class='res-label'>Votre analyse personnalisée</span><div class='res-title'>"+titre+"</div>";
+  h+="<div class='res-section'><div class='res-section-title'>Ce que ça représente concrètement</div>";
+  h+="<table class='res-table'><thead><tr><th></th><th>Sans couverture</th><th>Avec indemnité journalière</th></tr></thead><tbody>";
+  h+="<tr><td>Revenu après 6 semaines</td><td class='bad'>Non couvert</td><td class='good'>80–90% du salaire</td></tr>";
+  h+="<tr><td>Changement d'emploi</td><td class='bad'>À recommencer</td><td class='good'>Suit l'assuré</td></tr>";
+  h+="<tr><td>Activité indépendante</td><td class='bad'>Aucune</td><td class='good'>Maintenue</td></tr>";
+  h+="<tr><td>Charges pendant arrêt</td><td class='bad'>Réserves épuisées</td><td class='good'>Revenu maintenu</td></tr>";
+  h+="<tr><td>Prime estimée</td><td>—</td><td><strong>60–90 CHF/mois</strong></td></tr>";
+  h+="</tbody></table><div class='res-note'>Première étape : vérifier si votre employeur a une assurance collective et ce qu'elle couvre exactement.</div></div>";
+
+  var pts=[];
+  if(a[3]==="sait_pas"||a[3]==="pense_oui")pts.push({t:"Couverture incertaine",x:"Vous ne savez pas si votre employeur a souscrit une assurance perte de gain collective. C'est l'information la plus importante — elle détermine si votre revenu est protégé au-delà de 6 semaines."});
+  if(a[3]==="non")pts.push({t:"Aucune couverture collective",x:"Sans assurance perte de gain, votre salaire s'arrête après quelques semaines. Aucun filet avant l'AI qui n'intervient qu'après 12 à 18 mois."});
+  if(a[1]==="independant")pts.push({t:"Indépendant — risque maximal",x:"Si vous ne travaillez pas, vous ne percevez rien. Vos charges de "+charges+" CHF/mois continuent indépendamment de votre santé."});
+  if((a[7]==="moins_3mois"||a[7]==="pas_toucher")&&(a[6]==="enfants"||a[6]==="les_deux"))pts.push({t:"Réserve insuffisante et personnes à charge",x:"Moins de 3 mois de réserves avec des enfants à charge. Un arrêt prolongé crée une pression financière immédiate de "+charges+" CHF/mois."});
+  if(a[4]==="plus_8000"||a[4]==="5500_8000")pts.push({t:"Écart revenu et rente AI",x:"Si l'AI intervient, votre revenu passerait de "+salaire+" CHF à "+aiRente+" CHF max — chute de "+chutePct+"%. Avec "+charges+" CHF de charges, la situation devient intenable."});
+  if(pts.length===0)pts.push({t:"Profil bien couvert",x:"Votre couverture semble solide. Un contrôle annuel reste recommandé."});
+
+  h+="<div class='res-section'><div class='res-section-title'>"+pts.length+" point"+(pts.length>1?"s":"")+" d'attention</div>";
+  for(var i=0;i<pts.length;i++){
+    h+="<div class='res-point'><div class='res-point-num'>"+(i+1)+"</div><div class='res-point-body'><div class='res-point-titre'>"+pts[i].t+"</div><div class='res-point-texte'>"+pts[i].x+"</div></div></div>";
+  }
+  h+="</div>";
+
+  var anc=a[2]==="moins_1an"?"1 an":a[2]==="1_3ans"?"1–3 ans":a[2]==="3_10ans"?"3–10 ans":"10+ ans";
+  var pgS=(a[3]==="oui_720")?"80% soit ~"+pg80+" CHF/mois":"0 CHF — plus rien";
+  var pgL=(a[3]==="oui_720")?"Assurance collective 720 jours":"Pas d'assurance collective";
+  h+="<div class='res-section'><div class='res-section-title'>Timeline de revenu en cas d'arrêt</div><table class='res-table'><thead><tr><th>Scénario</th><th>Durée</th><th>Revenu perçu</th></tr></thead><tbody>";
+  h+="<tr><td>Semaines 1–6</td><td>Obligation légale ("+anc+")</td><td>100% — employeur</td></tr>";
+  h+="<tr><td>Semaines 7–104</td><td>"+pgL+"</td><td>"+pgS+"</td></tr>";
+  h+="<tr><td>Après 720 jours</td><td>AI si taux > 40%</td><td>~"+aiRente+" CHF/mois max</td></tr>";
+  h+="</tbody></table></div>";
+
+  h+="<div class='res-section'><div class='res-section-title'>Et maintenant ?</div>";
+  h+="<a href='https://app.jane.ch/agenda/aef14c12c715abc3aa1bf118aee22200' style='display:block;background:#1a1a1a;color:#fff;text-align:center;padding:15px 20px;border-radius:50px;font-size:14px;font-weight:700;margin:10px 0;text-decoration:none;'>Analyser ma couverture réelle — 20 min, gratuit</a>";
+  h+="<a href='guide.html' style='display:block;background:#f0fbf8;color:#1a1a1a;text-align:center;padding:15px 20px;border-radius:50px;font-size:14px;font-weight:700;margin:10px 0;text-decoration:none;border:2px solid #4db8a0;'>Recevoir le guide complet</a>";
+  h+="<a href='simulateur.html' style='display:block;background:#f0fbf8;color:#1a1a1a;text-align:center;padding:15px 20px;border-radius:50px;font-size:14px;font-weight:700;margin:10px 0;text-decoration:none;border:2px solid #4db8a0;'>Calculer mes lacunes →</a>";
+  h+="<a href='https://app.jane.ch/formulaire-3e-pilier/8662' style='display:block;background:#f0fbf8;color:#1a1a1a;text-align:center;padding:15px 20px;border-radius:50px;font-size:14px;font-weight:700;margin:10px 0;text-decoration:none;border:2px solid #4db8a0;'>Voir les solutions 3e pilier →</a>";
+  h+="</div></div>";
+
+  res.innerHTML=h;
+  res.style.display="block";
+};
+function restart(){
+  window._answers={};
+  document.getElementById("result").style.display="none";
+  document.getElementById("restart").style.display="none";
+  document.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+  document.querySelector(".progress-container").style.display="block";
+  document.getElementById("progress-count").textContent="1 / 8";
+  document.getElementById("progress-bar").style.width="12.5%";
+  for(let i=1;i<=8;i++){
+    document.getElementById("q"+i).classList.remove("active");
+  }
+  document.getElementById("q1").classList.add("active");
+}
+</script>
+</body>
+</html>

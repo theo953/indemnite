@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-up revenus Jane.ch</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f2f2f2;padding:20px}
+    .wrapper{max-width:620px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,.08)}
+    .header{background:#1a1a1a;padding:28px 40px;display:flex;justify-content:space-between;align-items:center}
+    .logo{color:#fff;font-size:26px;font-weight:800}
+    .edition{color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+    .actu-wrap{padding:0 40px}
+    .actu-banner{background:#f7f7f5;border-left:4px solid #4db8a0;margin-top:32px;padding:16px 20px;border-radius:0 8px 8px 0}
+    .actu-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4db8a0;margin-bottom:6px}
+    .actu-text{font-size:13.5px;line-height:1.6;color:#444}
+    .body{padding:32px 40px}
+    .section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+    .article-title{font-size:22px;font-weight:800;line-height:1.3;color:#1a1a1a;margin-bottom:16px}
+    .article-title span{color:#4db8a0}
+    .article-text{font-size:14.5px;line-height:1.75;color:#444;margin-bottom:12px}
+    .facts-block{background:#f7f7f5;border-radius:12px;padding:20px 24px;margin:20px 0}
+    .fact-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #ebebeb}
+    .fact-row:first-child{padding-top:0}
+    .fact-row:last-child{border-bottom:none;padding-bottom:0}
+    .fact-arrow{color:#4db8a0;font-weight:700;flex-shrink:0}
+    .fact-content{font-size:13.5px;line-height:1.6;color:#444}
+    .fact-content strong{color:#1a1a1a}
+    .divider{border:none;border-top:1px solid #ebebeb;margin:28px 0}
+    .checkup-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+    .checkup-icon{background:#1a1a1a;color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+    .checkup-title{font-size:17px;font-weight:800}
+    .checkup-subtitle{font-size:12.5px;color:#888;margin-bottom:20px}
+    .footer{background:#f7f7f5;padding:24px 40px;border-top:1px solid #ebebeb;margin-top:32px}
+    .footer-sign{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+    .footer-sign span{color:#4db8a0}
+    .footer-links{font-size:11.5px;color:#aaa}
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo">Jane</div>
+    <div class="edition">Newsletter · Semaine 7</div>
+  </div>
+  <div class="actu-wrap">
+    <div class="actu-banner">
+      <div class="actu-label">L'actu</div>
+      <div class="actu-text">
+        En Suisse, la loi n'oblige pas les employeurs à souscrire une assurance perte de gain maladie.
+        En cas d'arrêt prolongé, votre salaire peut s'arrêter bien plus tôt que vous ne le pensez.
+      </div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="section-label">Le sujet</div>
+    <div class="article-title">
+      Arrêt maladie — votre salaire est protégé <span>pendant combien de temps ?</span>
+    </div>
+    <p class="article-text">
+      Imaginez que vous tombez malade demain. Pas un rhume — quelque chose de sérieux.
+      Burn-out, opération, maladie chronique. Votre salaire continue pendant combien de temps ?
+    </p>
+    <div class="facts-block">
+      <div class="fact-row">
+        <div class="fact-arrow">→</div>
+        <div class="fact-content">
+          <strong>L'échelle de Berne</strong> — sans assurance collective, votre employeur vous paie
+          3 semaines (1 an) à 3 mois (10 ans). Pas plus.
+        </div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-arrow">→</div>
+        <div class="fact-content">
+          <strong>La perte de gain collective</strong> — couvre 80% du salaire jusqu'à 720 jours.
+          Mais ce n'est pas obligatoire.
+        </div>
+      </div>
+      <div class="fact-row">
+        <div class="fact-arrow">→</div>
+        <div class="fact-content">
+          <strong>L'AI</strong> — max <strong>2 520 CHF/mois</strong> après 12–18 mois.
+          Chute de <strong>58%</strong> pour un salaire à 6 000 CHF.
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA ajouté, 100% côté Vercel -->
+    <p class="article-text" style="margin-top:18px;">
+      Pour le vérifier sur votre propre situation, vous pouvez faire un check-up rapide
+      de votre protection en cas d’arrêt maladie (8 questions, 2 minutes).
+    </p>
+
+    <div style="margin-top:6px;">
+      <a href="checkup.html"
+         style="display:inline-block; background:#00C38A; color:#ffffff; text-decoration:none;
+                padding:11px 22px; border-radius:999px; font-weight:700; font-size:14px;
+                font-family:Arial, sans-serif;">
+        → Faire le check-up maintenant
+      </a>
+    </div>
+    <!-- fin CTA -->
+
+  </div>
+  <div class="footer">
+    <div class="footer-sign">À la semaine prochaine,<br><span>Théo — Jane.ch</span></div>
+    <div class="footer-links">Se désabonner · Modifier mes préférences</div>
+  </div>
+</div>
+</body>
+</html>
